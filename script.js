@@ -43,6 +43,11 @@ function numberFrom(id) {
     return Number(document.getElementById(id).value);
 }
 
+function inputIsValid(id) {
+    const input = document.getElementById(id);
+    return input.value !== "" && input.validity.valid;
+}
+
 function formatOhms(value) {
     if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(2)} MΩ`;
     if (value >= 1000) return `${(value / 1000).toFixed(value >= 10_000 ? 1 : 2).replace(/\.?0+$/, "")} kΩ`;
@@ -64,7 +69,8 @@ function updateLed() {
     const forward = numberFrom("ledForward");
     const currentMilliAmps = numberFrom("ledCurrent");
     const message = document.querySelector("#ledMessage");
-    const valid = Number.isFinite(supply) && Number.isFinite(forward) && Number.isFinite(currentMilliAmps)
+    const valid = ["ledSupply", "ledForward", "ledCurrent"].every(inputIsValid)
+        && Number.isFinite(supply) && Number.isFinite(forward) && Number.isFinite(currentMilliAmps)
         && supply > forward && forward > 0 && currentMilliAmps > 0;
 
     if (!valid) {
@@ -95,7 +101,8 @@ function updateDivider() {
     const upperResistance = numberFrom("dividerR1");
     const lowerResistance = numberFrom("dividerR2");
     const message = document.querySelector("#dividerMessage");
-    const valid = Number.isFinite(supply) && Number.isFinite(upperResistance) && Number.isFinite(lowerResistance)
+    const valid = ["dividerSupply", "dividerR1", "dividerR2"].every(inputIsValid)
+        && Number.isFinite(supply) && Number.isFinite(upperResistance) && Number.isFinite(lowerResistance)
         && supply > 0 && upperResistance > 0 && lowerResistance > 0;
 
     if (!valid) {
@@ -120,7 +127,8 @@ function updatePwm() {
     const frequency = numberFrom("pwmFrequency");
     const duty = numberFrom("pwmDuty");
     const message = document.querySelector("#pwmMessage");
-    const valid = Number.isFinite(supply) && Number.isFinite(frequency) && Number.isFinite(duty)
+    const valid = ["pwmSupply", "pwmFrequency"].every(inputIsValid)
+        && Number.isFinite(supply) && Number.isFinite(frequency) && Number.isFinite(duty)
         && supply > 0 && frequency > 0 && duty >= 0 && duty <= 100;
 
     if (!valid) {
